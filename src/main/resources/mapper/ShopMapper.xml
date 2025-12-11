@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.imooc.bmdp.mapper.ShopMapper">
+  <resultMap id="BaseResultMap" type="com.imooc.bmdp.entity.Shop">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="name" jdbcType="VARCHAR" property="name" />
+    <result column="type_id" jdbcType="BIGINT" property="typeId" />
+    <result column="images" jdbcType="VARCHAR" property="images" />
+    <result column="area" jdbcType="VARCHAR" property="area" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="x" jdbcType="DOUBLE" property="x" />
+    <result column="y" jdbcType="DOUBLE" property="y" />
+    <result column="avg_price" jdbcType="BIGINT" property="avgPrice" />
+    <result column="sold" jdbcType="INTEGER" property="sold" />
+    <result column="comments" jdbcType="INTEGER" property="comments" />
+    <result column="score" jdbcType="INTEGER" property="score" />
+    <result column="open_hours" jdbcType="VARCHAR" property="openHours" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from tb_shop
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.imooc.bmdp.entity.Shop">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_shop (name, type_id, images, 
+      area, address, x, y, 
+      avg_price, sold, comments, 
+      score, open_hours, create_time, 
+      update_time)
+    values (#{name,jdbcType=VARCHAR}, #{typeId,jdbcType=BIGINT}, #{images,jdbcType=VARCHAR}, 
+      #{area,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, #{x,jdbcType=DOUBLE}, #{y,jdbcType=DOUBLE}, 
+      #{avgPrice,jdbcType=BIGINT}, #{sold,jdbcType=INTEGER}, #{comments,jdbcType=INTEGER}, 
+      #{score,jdbcType=INTEGER}, #{openHours,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <update id="updateByPrimaryKey" parameterType="com.imooc.bmdp.entity.Shop">
+    update tb_shop
+    set name = #{name,jdbcType=VARCHAR},
+      type_id = #{typeId,jdbcType=BIGINT},
+      images = #{images,jdbcType=VARCHAR},
+      area = #{area,jdbcType=VARCHAR},
+      address = #{address,jdbcType=VARCHAR},
+      x = #{x,jdbcType=DOUBLE},
+      y = #{y,jdbcType=DOUBLE},
+      avg_price = #{avgPrice,jdbcType=BIGINT},
+      sold = #{sold,jdbcType=INTEGER},
+      comments = #{comments,jdbcType=INTEGER},
+      score = #{score,jdbcType=INTEGER},
+      open_hours = #{openHours,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select id, name, type_id, images, area, address, x, y, avg_price, sold, comments, 
+    score, open_hours, create_time, update_time
+    from tb_shop
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select id, name, type_id, images, area, address, x, y, avg_price, sold, comments, 
+    score, open_hours, create_time, update_time
+    from tb_shop
+  </select>
+</mapper>

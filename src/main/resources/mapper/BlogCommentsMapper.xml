@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.imooc.bmdp.mapper.BlogCommentsMapper">
+  <resultMap id="BaseResultMap" type="com.imooc.bmdp.entity.BlogComments">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="blog_id" jdbcType="BIGINT" property="blogId" />
+    <result column="parent_id" jdbcType="BIGINT" property="parentId" />
+    <result column="answer_id" jdbcType="BIGINT" property="answerId" />
+    <result column="content" jdbcType="VARCHAR" property="content" />
+    <result column="liked" jdbcType="INTEGER" property="liked" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from tb_blog_comments
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.imooc.bmdp.entity.BlogComments">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_blog_comments (user_id, blog_id, parent_id, 
+      answer_id, content, liked, 
+      status, create_time, update_time
+      )
+    values (#{userId,jdbcType=BIGINT}, #{blogId,jdbcType=BIGINT}, #{parentId,jdbcType=BIGINT}, 
+      #{answerId,jdbcType=BIGINT}, #{content,jdbcType=VARCHAR}, #{liked,jdbcType=INTEGER}, 
+      #{status,jdbcType=TINYINT}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <update id="updateByPrimaryKey" parameterType="com.imooc.bmdp.entity.BlogComments">
+    update tb_blog_comments
+    set user_id = #{userId,jdbcType=BIGINT},
+      blog_id = #{blogId,jdbcType=BIGINT},
+      parent_id = #{parentId,jdbcType=BIGINT},
+      answer_id = #{answerId,jdbcType=BIGINT},
+      content = #{content,jdbcType=VARCHAR},
+      liked = #{liked,jdbcType=INTEGER},
+      status = #{status,jdbcType=TINYINT},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select id, user_id, blog_id, parent_id, answer_id, content, liked, status, create_time, 
+    update_time
+    from tb_blog_comments
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select id, user_id, blog_id, parent_id, answer_id, content, liked, status, create_time, 
+    update_time
+    from tb_blog_comments
+  </select>
+</mapper>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.imooc.bmdp.mapper.VoucherMapper">
+  <resultMap id="BaseResultMap" type="com.imooc.bmdp.entity.Voucher">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="shop_id" jdbcType="BIGINT" property="shopId" />
+    <result column="title" jdbcType="VARCHAR" property="title" />
+    <result column="sub_title" jdbcType="VARCHAR" property="subTitle" />
+    <result column="rules" jdbcType="VARCHAR" property="rules" />
+    <result column="pay_value" jdbcType="BIGINT" property="payValue" />
+    <result column="actual_value" jdbcType="BIGINT" property="actualValue" />
+    <result column="type" jdbcType="TINYINT" property="type" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from tb_voucher
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.imooc.bmdp.entity.Voucher">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into tb_voucher (shop_id, title, sub_title, 
+      rules, pay_value, actual_value, 
+      type, status, create_time, 
+      update_time)
+    values (#{shopId,jdbcType=BIGINT}, #{title,jdbcType=VARCHAR}, #{subTitle,jdbcType=VARCHAR}, 
+      #{rules,jdbcType=VARCHAR}, #{payValue,jdbcType=BIGINT}, #{actualValue,jdbcType=BIGINT}, 
+      #{type,jdbcType=TINYINT}, #{status,jdbcType=TINYINT}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <update id="updateByPrimaryKey" parameterType="com.imooc.bmdp.entity.Voucher">
+    update tb_voucher
+    set shop_id = #{shopId,jdbcType=BIGINT},
+      title = #{title,jdbcType=VARCHAR},
+      sub_title = #{subTitle,jdbcType=VARCHAR},
+      rules = #{rules,jdbcType=VARCHAR},
+      pay_value = #{payValue,jdbcType=BIGINT},
+      actual_value = #{actualValue,jdbcType=BIGINT},
+      type = #{type,jdbcType=TINYINT},
+      status = #{status,jdbcType=TINYINT},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select id, shop_id, title, sub_title, rules, pay_value, actual_value, type, status, 
+    create_time, update_time
+    from tb_voucher
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select id, shop_id, title, sub_title, rules, pay_value, actual_value, type, status, 
+    create_time, update_time
+    from tb_voucher
+  </select>
+</mapper>

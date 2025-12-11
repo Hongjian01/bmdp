@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.imooc.bmdp.mapper.UserInfoMapper">
+  <resultMap id="BaseResultMap" type="com.imooc.bmdp.entity.UserInfo">
+    <id column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="city" jdbcType="VARCHAR" property="city" />
+    <result column="introduce" jdbcType="VARCHAR" property="introduce" />
+    <result column="fans" jdbcType="INTEGER" property="fans" />
+    <result column="followee" jdbcType="INTEGER" property="followee" />
+    <result column="gender" jdbcType="TINYINT" property="gender" />
+    <result column="birthday" jdbcType="DATE" property="birthday" />
+    <result column="credits" jdbcType="INTEGER" property="credits" />
+    <result column="level" jdbcType="TINYINT" property="level" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from tb_user_info
+    where user_id = #{userId,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.imooc.bmdp.entity.UserInfo">
+    insert into tb_user_info (user_id, city, introduce, 
+      fans, followee, gender, 
+      birthday, credits, level, 
+      create_time, update_time)
+    values (#{userId,jdbcType=BIGINT}, #{city,jdbcType=VARCHAR}, #{introduce,jdbcType=VARCHAR}, 
+      #{fans,jdbcType=INTEGER}, #{followee,jdbcType=INTEGER}, #{gender,jdbcType=TINYINT}, 
+      #{birthday,jdbcType=DATE}, #{credits,jdbcType=INTEGER}, #{level,jdbcType=TINYINT}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <update id="updateByPrimaryKey" parameterType="com.imooc.bmdp.entity.UserInfo">
+    update tb_user_info
+    set city = #{city,jdbcType=VARCHAR},
+      introduce = #{introduce,jdbcType=VARCHAR},
+      fans = #{fans,jdbcType=INTEGER},
+      followee = #{followee,jdbcType=INTEGER},
+      gender = #{gender,jdbcType=TINYINT},
+      birthday = #{birthday,jdbcType=DATE},
+      credits = #{credits,jdbcType=INTEGER},
+      level = #{level,jdbcType=TINYINT},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where user_id = #{userId,jdbcType=BIGINT}
+  </update>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select user_id, city, introduce, fans, followee, gender, birthday, credits, level, 
+    create_time, update_time
+    from tb_user_info
+    where user_id = #{userId,jdbcType=BIGINT}
+  </select>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select user_id, city, introduce, fans, followee, gender, birthday, credits, level, 
+    create_time, update_time
+    from tb_user_info
+  </select>
+</mapper>
